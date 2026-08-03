@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* =============================================
+   CSS CUSTOM PROPERTIES — BLACK, GOLD & FOREST THEME
+   ============================================= */
+:root {
+  /* Gold palette */
+  --gold: #C9A84C;
+  --gold-light: #E8C96E;
+  --gold-dark: #9A7830;
+  --gold-subtle: rgba(201, 168, 76, 0.15);
+  --gold-glow: rgba(201, 168, 76, 0.4);
+  
+  /* Forest palette accents */
+  --forest-dark: #080E0A;
+  --forest-soft: #0E1812;
+  --forest-card: #122018;
+  --forest-border: rgba(46, 125, 50, 0.2);
+  --forest-emerald: #34A853;
+  --forest-glow: rgba(52, 168, 83, 0.25);
+  
+  /* Black palette */
+  --black: #080808;
+  --black-soft: #0E1410;
+  --black-card: #141C16;
+  --black-elevated: #1B261E;
+  --black-border: rgba(201, 168, 76, 0.14);
+  
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #D4DCD6;
+  --text-muted: #88998C;
+  --text-gold: var(--gold);
+  
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #C9A84C 0%, #F5DB8B 50%, #B89235 100%);
+  --gradient-forest: linear-gradient(135deg, #0A130E 0%, #122218 50%, #080E0A 100%);
+  --gradient-card: linear-gradient(145deg, rgba(20, 28, 22, 0.75) 0%, rgba(27, 38, 30, 0.6) 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(8,14,10,0.96) 0%, rgba(14,24,18,0.85) 50%, rgba(201,168,76,0.12) 100%);
+  
+  /* Spacing */
+  --section-padding: 100px 0;
+  --container-max: 1280px;
+  --container-padding: 0 24px;
+  
+  /* Borders */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 44px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.22);
+  --shadow-card: 0 10px 36px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.7);
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-mid: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Font family — Modern Rounded Outfit */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  /* Navbar height */
+  --navbar-height: 80px;
+}
+
+/* =============================================
+   RESETS & BASE
+   ============================================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Selection */
+::selection {
+  background: var(--gold-subtle);
+  color: var(--gold-light);
+}
+
+/* =============================================
+   TYPOGRAPHY UTILITIES
+   ============================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gradient-gold);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.section-title span {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* =============================================
+   LAYOUT UTILITIES
+   ============================================= */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+section {
+  position: relative;
+  padding: var(--section-padding);
+  overflow: hidden;
+}
+
+/* =============================================
+   BUTTON STYLES
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-mid);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn-primary {
+  background: var(--gradient-gold);
+  color: var(--black);
+  padding: 16px 36px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 24px var(--gold-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px var(--gold-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  padding: 15px 35px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--gold);
+}
+
+.btn-outline:hover {
+  background: var(--gold-subtle);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px var(--gold-glow);
+}
+
+/* =============================================
+   GLASS CARD
+   ============================================= */
+.glass-card {
+  background: rgba(22, 22, 22, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-mid);
+}
+
+.glass-card:hover {
+  border-color: rgba(201, 168, 76, 0.3);
+  box-shadow: var(--shadow-gold);
+}
+
+/* =============================================
+   GOLD DIVIDER
+   ============================================= */
+.gold-divider {
+  width: 80px;
+  height: 2px;
+  background: var(--gradient-gold);
+  margin: 24px 0;
+  border-radius: var(--radius-full);
+}
+
+.gold-divider.center {
+  margin: 24px auto;
+}
+
+/* =============================================
+   SECTION BACKGROUNDS
+   ============================================= */
+.section-dark {
+  background: var(--black-soft);
+}
+
+.section-gradient {
+  background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 50%, var(--black) 100%);
+}
+
+/* =============================================
+   STAR RATING
+   ============================================= */
+.stars {
+  display: flex;
+  gap: 3px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 70px 0;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-padding: 60px 0;
+    --container-padding: 0 16px;
+  }
+}

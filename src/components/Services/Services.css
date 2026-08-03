@@ -1,0 +1,182 @@
+.services {
+  position: relative;
+}
+
+.services__top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.services__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.services__header .section-label {
+  justify-content: center;
+}
+
+.services__header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* Category Tabs */
+.services__tabs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.services__tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid rgba(201, 168, 76, 0.2);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-mid);
+}
+
+.services__tab:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  color: var(--text-secondary);
+}
+
+.services__tab--active {
+  background: var(--gradient-gold);
+  border-color: transparent;
+  color: var(--black) !important;
+  font-weight: 600;
+  box-shadow: 0 4px 20px var(--gold-glow);
+}
+
+/* Service Grid */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Service Card */
+.services__card {
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.services__badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--gradient-gold);
+  color: var(--black);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.services__card-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.services__card-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.services__card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.services__card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--black-border);
+}
+
+.services__card-duration {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.services__card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.services__currency {
+  font-size: 0.75rem;
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+.services__amount {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.services__card-btn {
+  width: 100%;
+  font-size: 0.8rem;
+  padding: 12px 24px;
+}
+
+.services__card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 100%, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.services__card:hover .services__card-glow {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .services__tab {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+}

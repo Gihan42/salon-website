@@ -1,0 +1,15 @@
+.floating-3d-wrap {
+  position: absolute;
+  top: 18%;
+  right: 6%;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .floating-3d-wrap {
+    display: none;
+  }
+}

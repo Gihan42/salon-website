@@ -1,0 +1,81 @@
+.scroll-trimmer-track {
+  position: fixed;
+  right: 20px;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  z-index: 999;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-trimmer-line {
+  position: absolute;
+  top: 80px;
+  bottom: 80px;
+  width: 2px;
+  background: rgba(201, 168, 76, 0.12);
+  border-radius: 999px;
+}
+
+.scroll-trimmer-fill {
+  position: absolute;
+  top: 80px;
+  bottom: 80px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold-dark), var(--gold-light), #34a853);
+  transform-origin: top;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+}
+
+.scroll-trimmer-head {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16241a 0%, #0a0a0a 100%);
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(201, 168, 76, 0.4);
+  transform: translateX(0);
+}
+
+.scroll-trimmer-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.4) 0%, rgba(52, 168, 83, 0.2) 60%, transparent 100%);
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+.scroll-trimmer-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.8));
+}
+
+.scroll-trimmer-spark {
+  position: absolute;
+  bottom: -8px;
+  font-size: 0.65rem;
+  color: #34a853;
+  text-shadow: 0 0 8px #34a853;
+}
+
+@media (max-width: 768px) {
+  .scroll-trimmer-track {
+    right: 8px;
+  }
+  .scroll-trimmer-head {
+    width: 36px;
+    height: 36px;
+  }
+}
