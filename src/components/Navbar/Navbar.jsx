@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { NAV_LINKS } from '../../config/constants';
+import { FiHome, FiInfo, FiScissors, FiGrid, FiUsers, FiStar, FiCalendar, FiPhoneCall } from 'react-icons/fi';
 import './Navbar.css';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -28,7 +28,6 @@ const Navbar = () => {
   }, []);
 
   const handleNavClick = (href) => {
-    setMenuOpen(false);
     const id = href.replace('#', '');
     const el = document.getElementById(id);
     if (el) {
@@ -41,12 +40,14 @@ const Navbar = () => {
   };
 
   const mobileNavItems = [
-    { label: 'Home', href: '#home', icon: '🏠' },
-    { label: 'Services', href: '#services', icon: '✂️' },
-    { label: 'Gallery', href: '#gallery', icon: '🖼️' },
-    { label: 'Team', href: '#team', icon: '💈' },
-    { label: 'Reviews', href: '#reviews', icon: '⭐' },
-    { label: 'Book', href: '#booking', icon: '📅' },
+    { label: 'Home', href: '#home', Icon: FiHome },
+    { label: 'About', href: '#about', Icon: FiInfo },
+    { label: 'Services', href: '#services', Icon: FiScissors },
+    { label: 'Gallery', href: '#gallery', Icon: FiGrid },
+    { label: 'Team', href: '#team', Icon: FiUsers },
+    { label: 'Reviews', href: '#reviews', Icon: FiStar },
+    { label: 'Book', href: '#booking', Icon: FiCalendar },
+    { label: 'Contact', href: '#contact', Icon: FiPhoneCall },
   ];
 
   return (
@@ -86,28 +87,38 @@ const Navbar = () => {
         </div>
       </motion.nav>
 
-      {/* Modern Mobile Bottom Navigation Bar (App-like UX) */}
+      {/* Modern Mobile App Bottom Dock Navigation */}
       <motion.nav
-        className="mobile-bottom-bar glass-card"
+        className="mobile-bottom-dock"
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.3 }}
       >
-        <div className="mobile-bottom-bar__container">
-          {mobileNavItems.map((item) => {
-            const id = item.href.replace('#', '');
+        <div className="mobile-bottom-dock__container">
+          {mobileNavItems.map(({ label, href, Icon }) => {
+            const id = href.replace('#', '');
             const isActive = activeSection === id;
+
             return (
-              <button
-                key={item.href}
-                className={`mobile-bottom-bar__item ${isActive ? 'mobile-bottom-bar__item--active' : ''}`}
-                onClick={() => handleNavClick(item.href)}
-                aria-label={item.label}
+              <motion.button
+                key={href}
+                className={`mobile-bottom-dock__item ${isActive ? 'mobile-bottom-dock__item--active' : ''}`}
+                onClick={() => handleNavClick(href)}
+                whileTap={{ scale: 0.88 }}
+                aria-label={label}
               >
-                <span className="mobile-bottom-bar__icon">{item.icon}</span>
-                <span className="mobile-bottom-bar__label">{item.label}</span>
-                {isActive && <motion.div className="mobile-bottom-bar__indicator" layoutId="mobileNavDot" />}
-              </button>
+                {isActive && (
+                  <motion.div
+                    className="mobile-bottom-dock__active-bg"
+                    layoutId="mobileAppNavPill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <div className="mobile-bottom-dock__icon-wrap">
+                  <Icon className="mobile-bottom-dock__icon" />
+                </div>
+                <span className="mobile-bottom-dock__label">{label}</span>
+              </motion.button>
             );
           })}
         </div>
