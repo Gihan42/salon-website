@@ -1,4 +1,15 @@
 // Site-wide constants for Salon Trim
+import gallery1 from '../assets/images/gallery1.png';
+import gallery2 from '../assets/images/gallery2.png';
+import gallery3 from '../assets/images/gallery3.png';
+import gallery4 from '../assets/images/gallery4.png';
+import gallery5 from '../assets/images/gallery5.png';
+import gallery6 from '../assets/images/gallery6.png';
+
+import team1 from '../assets/images/team1.png';
+import team2 from '../assets/images/team2.png';
+import team3 from '../assets/images/team3.png';
+import team4 from '../assets/images/team4.png';
 
 export const SALON_NAME = 'Salon Trim';
 export const SALON_TAGLINE = 'Where Luxury Meets Precision';
@@ -60,7 +71,7 @@ export const TEAM = [
     role: 'Master Barber & Founder',
     experience: '15 Years',
     speciality: 'Classic Cuts & Fades',
-    image: '/assets/images/team1.png',
+    image: team1,
   },
   {
     id: 2,
@@ -68,7 +79,7 @@ export const TEAM = [
     role: 'Senior Barber',
     experience: '10 Years',
     speciality: 'Beard Sculpting & Design',
-    image: '/assets/images/team2.png',
+    image: team2,
   },
   {
     id: 3,
@@ -76,7 +87,7 @@ export const TEAM = [
     role: 'Hair Stylist',
     experience: '8 Years',
     speciality: 'Color & Treatments',
-    image: '/assets/images/team3.png',
+    image: team3,
   },
   {
     id: 4,
@@ -84,7 +95,7 @@ export const TEAM = [
     role: 'Senior Barber',
     experience: '12 Years',
     speciality: 'Premium Shaves & Fades',
-    image: '/assets/images/team4.png',
+    image: team4,
   },
 ];
 
@@ -96,12 +107,12 @@ export const STATS = [
 ];
 
 export const GALLERY_IMAGES = [
-  { id: 1, src: '/assets/images/gallery1.png', alt: 'Perfect Fade Haircut' },
-  { id: 2, src: '/assets/images/gallery2.png', alt: 'Premium Grooming Tools' },
-  { id: 3, src: '/assets/images/gallery3.png', alt: 'Beard Grooming' },
-  { id: 4, src: '/assets/images/gallery4.png', alt: 'Luxury Barber Chair' },
-  { id: 5, src: '/assets/images/gallery5.png', alt: 'Hot Towel Shave' },
-  { id: 6, src: '/assets/images/gallery6.png', alt: 'Salon Reception' },
+  { id: 1, src: gallery1, alt: 'Perfect Fade Haircut' },
+  { id: 2, src: gallery2, alt: 'Premium Grooming Tools' },
+  { id: 3, src: gallery3, alt: 'Beard Grooming' },
+  { id: 4, src: gallery4, alt: 'Luxury Barber Chair' },
+  { id: 5, src: gallery5, alt: 'Hot Towel Shave' },
+  { id: 6, src: gallery6, alt: 'Salon Reception' },
 ];
 
 export const TESTIMONIALS = [
