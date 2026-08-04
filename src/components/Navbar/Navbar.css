@@ -1,4 +1,4 @@
-/* Transparent Navbar Container */
+/* Transparent Top Navbar Container */
 .navbar {
   position: fixed;
   top: 0;
@@ -15,7 +15,7 @@
 }
 
 .navbar--scrolled {
-  background: rgba(10, 10, 10, 0.75);
+  background: rgba(10, 14, 11, 0.85);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-bottom-color: rgba(201, 168, 76, 0.2);
@@ -94,6 +94,9 @@
 
 /* Liquid Glass Rounded Capsule Buttons */
 .navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 500;
@@ -112,12 +115,23 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
 
+.navbar__link-icon {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
 .navbar__link:hover {
   color: #ffffff;
   background: linear-gradient(135deg, rgba(201, 168, 76, 0.22) 0%, rgba(255, 255, 255, 0.12) 100%);
   border-color: rgba(201, 168, 76, 0.5);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(201, 168, 76, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.navbar__link:hover .navbar__link-icon {
+  color: var(--gold);
+  transform: scale(1.1);
 }
 
 /* Active Liquid Glass State */
@@ -127,6 +141,10 @@
   background: linear-gradient(135deg, rgba(201, 168, 76, 0.3) 0%, rgba(201, 168, 76, 0.1) 100%) !important;
   border-color: var(--gold) !important;
   box-shadow: 0 0 20px rgba(201, 168, 76, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+}
+
+.navbar__link--active .navbar__link-icon {
+  color: var(--gold) !important;
 }
 
 /* Liquid Gold Glass CTA Button */
@@ -150,46 +168,139 @@
   background: linear-gradient(135deg, #f0ca4d 0%, #c49318 100%);
 }
 
-/* Responsive Layout */
-@media (max-width: 992px) {
-  .navbar__container {
-    padding: 10px 16px;
-    gap: 12px;
-  }
-
-  .navbar__links {
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding: 2px 0;
-  }
-
-  .navbar__links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .navbar__link {
-    font-size: 0.8rem;
-    padding: 7px 14px;
-  }
+/* ============================================================
+   MOBILE BOTTOM APPLICATION NAVIGATION DOCK
+   ============================================================ */
+.navbar__mobile-bottom {
+  display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  /* Hide Desktop Links & Top CTA Button on Mobile Header */
+  .navbar__desktop-links,
+  .navbar__cta {
+    display: none !important;
+  }
+
   .navbar__container {
-    padding: 8px 12px;
+    padding: 8px 16px;
+    justify-content: center;
   }
 
   .navbar__logo {
-    padding: 6px 14px;
+    padding: 6px 16px;
+    gap: 8px;
+  }
+
+  .navbar__logo-icon {
+    font-size: 1.15rem;
   }
 
   .navbar__logo-text {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    white-space: nowrap;
   }
 
-  .navbar__cta {
-    padding: 8px 18px;
-    font-size: 0.76rem;
+  /* Show Responsive App-Style Mobile Bottom Navbar */
+  .navbar__mobile-bottom {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 10000;
+    background: rgba(8, 14, 10, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(201, 168, 76, 0.3);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .navbar__mobile-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    gap: 0;
+    padding: 0;
+  }
+
+  .navbar__mobile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 4px 1px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1 1 0%;
+    min-width: 0;
+    width: 100%;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    outline: none;
+    overflow: hidden;
+  }
+
+  .navbar__mobile-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 26px;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+  }
+
+  .navbar__mobile-icon {
+    font-size: clamp(1.05rem, 4vw, 1.25rem);
+    color: rgba(255, 255, 255, 0.65);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s ease, filter 0.25s ease;
+    z-index: 2;
+  }
+
+  .navbar__mobile-label {
+    font-family: var(--font-body);
+    font-size: clamp(0.52rem, 2.1vw, 0.65rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-top: 1px;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.25s ease, font-weight 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Active App Tab Highlight */
+  .navbar__mobile-link--active .navbar__mobile-icon {
+    color: #ffffff;
+    transform: translateY(-1px) scale(1.12);
+    filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.9));
+  }
+
+  .navbar__mobile-link--active .navbar__mobile-label {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .navbar__mobile-active-glow {
+    position: absolute;
+    inset: 1px 2px;
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.35) 0%, rgba(201, 168, 76, 0.15) 100%);
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(201, 168, 76, 0.35);
+    z-index: 1;
   }
 }

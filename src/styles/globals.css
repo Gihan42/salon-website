@@ -309,6 +309,10 @@ section {
     --section-padding: 70px 0;
   }
 
+  body {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+  }
+
   .section-title {
     font-size: clamp(2rem, 7vw, 3rem);
   }

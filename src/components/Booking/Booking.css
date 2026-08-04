@@ -62,6 +62,7 @@
 .booking__info-item p {
   font-size: 0.85rem;
   color: var(--text-muted);
+  word-break: break-word;
 }
 
 /* Form */
@@ -114,6 +115,8 @@
   padding: 14px 16px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .booking__field input:focus,
@@ -135,6 +138,7 @@
 
 .booking__field select option {
   background: var(--black-elevated);
+  color: var(--text-primary);
 }
 
 .booking__field input::placeholder,
@@ -196,19 +200,87 @@
   color: var(--text-muted);
 }
 
+/* Responsive Breakpoints */
 @media (max-width: 900px) {
   .booking__layout {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 }
 
 @media (max-width: 600px) {
-  .booking__row {
-    grid-template-columns: 1fr;
+  .booking__form-wrap {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
   }
 
+  .booking__form-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .booking__form {
+    gap: 14px;
+  }
+
+  .booking__row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .booking__field {
+    gap: 6px;
+  }
+
+  .booking__field label {
+    font-size: 0.75rem;
+  }
+
+  /* 16px font-size prevents Safari auto-zoom on mobile inputs */
+  .booking__field input,
+  .booking__field select,
+  .booking__field textarea {
+    font-size: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .booking__info-item {
+    gap: 12px;
+  }
+
+  .booking__info-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+
+  .booking__desc {
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+
+  .booking__submit {
+    padding: 14px;
+    font-size: 0.82rem;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 380px) {
   .booking__form-wrap {
-    padding: 24px;
+    padding: 16px 12px;
+  }
+
+  .booking__form-title {
+    font-size: 1.25rem;
+  }
+
+  .booking__field input,
+  .booking__field select,
+  .booking__field textarea {
+    padding: 10px 12px;
   }
 }
