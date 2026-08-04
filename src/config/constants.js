@@ -15,14 +15,14 @@ export const SALON_NAME = 'Salon Trim';
 export const SALON_TAGLINE = 'Where Luxury Meets Precision';
 export const SALON_PHONE = '+94 77 123 4567';
 export const SALON_EMAIL = 'hello@salontrim.lk';
-export const SALON_ADDRESS = '42 Galle Road, Colombo 03, Sri Lanka';
+export const SALON_ADDRESS = '1D,Samaraweera place,Weligama.(In front of bus stand), Weligama,Sri Lanka,81700';
 export const SALON_HOURS = {
   weekdays: 'Mon – Fri: 9:00 AM – 8:00 PM',
   saturday: 'Saturday: 8:00 AM – 9:00 PM',
   sunday: 'Sunday: 10:00 AM – 6:00 PM',
 };
 
-export const SALON_COORDINATES = { lat: 6.9118, lng: 79.8471 };
+export const SALON_COORDINATES = { lat: 5.9735278, lng: 80.4292273 };
 
 export const SOCIAL_LINKS = {
   instagram: 'https://instagram.com/salontrim',
