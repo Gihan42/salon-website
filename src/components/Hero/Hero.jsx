@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { gsap } from 'gsap';
+import { FiFeather, FiCompass } from 'react-icons/fi';
 import heroBg from '../../assets/images/hero_bg.png';
 import Floating3DCanvas from '../FloatingObjects/Floating3DCanvas';
 import './Hero.css';
@@ -59,22 +60,22 @@ const Hero = () => {
       >
         ✂
       </motion.div>
-      {/* Floating Botanical Leaf Accents */}
+      {/* Floating Botanical Vector Accents */}
       <motion.div
         className="hero__float-star hero__float-star--1"
         animate={{ y: [0, -15, 0], rotate: [0, 10, 0], opacity: [0.4, 0.9, 0.4] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ color: '#34A853', fontSize: '1.5rem' }}
+        style={{ color: 'var(--gold)', fontSize: '1.5rem' }}
       >
-        🌿
+        <FiFeather />
       </motion.div>
       <motion.div
         className="hero__float-star hero__float-star--2"
         animate={{ y: [0, 15, 0], rotate: [0, -10, 0], opacity: [0.3, 0.8, 0.3] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        style={{ color: '#C9A84C', fontSize: '1.3rem' }}
+        style={{ color: '#34A853', fontSize: '1.3rem' }}
       >
-        🍃
+        <FiCompass />
       </motion.div>
 
       {/* Content */}
@@ -82,7 +83,7 @@ const Hero = () => {
         <div className="container">
           <div className="hero__inner">
             <p className="hero__eyebrow section-label" style={{ opacity: 0 }}>
-              🌿 Forest Botanical Sanctuary · Est. 2013
+              <FiFeather style={{ color: 'var(--gold)' }} /> Forest Botanical Sanctuary · Est. 2013
             </p>
 
             <h1 className="hero__title" style={{ opacity: 0 }}>

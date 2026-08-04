@@ -1,65 +1,78 @@
+/* Transparent Navbar Container */
 .navbar {
   position: fixed;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 48px);
-  max-width: 1200px;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 1000;
-  border-radius: var(--radius-xl);
+  border-radius: 0;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(8, 8, 8, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(201, 168, 76, 0.05);
+  background: transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .navbar--scrolled {
-  background: rgba(8, 8, 8, 0.85);
+  background: rgba(10, 10, 10, 0.75);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-color: rgba(201, 168, 76, 0.15);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 168, 76, 0.08);
-  top: 12px;
+  border-bottom-color: rgba(201, 168, 76, 0.2);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
 }
 
 .navbar__container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
-  height: 64px;
-  gap: 24px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  gap: 20px;
 }
 
-/* Logo */
+/* Liquid Glass Brand Logo Capsule */
 .navbar__logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 40px;
+  padding: 8px 20px;
   cursor: pointer;
   text-decoration: none;
   flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar__logo:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(201, 168, 76, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(201, 168, 76, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
 .navbar__logo-icon {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   color: var(--gold);
-  filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.5));
-  transition: var(--transition-fast);
+  filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.6));
+  transition: transform 0.3s ease;
 }
 
 .navbar__logo:hover .navbar__logo-icon {
-  animation: snip 0.6s ease;
+  transform: rotate(-15deg);
 }
 
 .navbar__logo-text {
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #ffffff;
   letter-spacing: 0.05em;
 }
 
@@ -67,339 +80,116 @@
   color: var(--gold);
 }
 
-/* Links */
+/* Centered Liquid Glass Navigation Links */
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 8px;
   list-style: none;
   flex: 1;
-  justify-content: center;
+  margin: 0;
+  padding: 0;
 }
 
+/* Liquid Glass Rounded Capsule Buttons */
 .navbar__link {
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  background: none;
-  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 40px;
   cursor: pointer;
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
-  transition: var(--transition-fast);
+  padding: 8px 18px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.03em;
   position: relative;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
 
 .navbar__link:hover {
-  color: var(--text-primary);
-  background: rgba(201, 168, 76, 0.08);
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.22) 0%, rgba(255, 255, 255, 0.12) 100%);
+  border-color: rgba(201, 168, 76, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
+/* Active Liquid Glass State */
 .navbar__link--active {
   color: var(--gold) !important;
-}
-
-.navbar__link--active::after {
-  content: '';
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-/* CTA */
-.navbar__cta {
-  font-size: 0.8rem;
-  padding: 10px 24px;
-  flex-shrink: 0;
-}
-
-/* Hamburger */
-.navbar__hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.navbar__hamburger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--gold);
-  border-radius: var(--radius-full);
-  transition: var(--transition-fast);
-  transform-origin: center;
-}
-
-.navbar__hamburger--open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.navbar__hamburger--open span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-.navbar__hamburger--open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Mobile menu */
-.navbar__mobile-menu {
-  position: fixed;
-  top: 90px;
-  left: 24px;
-  right: 24px;
-  background: rgba(15, 15, 15, 0.97);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(201, 168, 76, 0.15);
-  border-radius: var(--radius-lg);
-  z-index: 999;
-  padding: 24px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-}
-
-.navbar__mobile-menu ul {
-  list-style: none;
-  margin-bottom: 24px;
-}
-
-.navbar__mobile-menu ul li {
-  border-bottom: 1px solid rgba(201, 168, 76, 0.08);
-}
-
-.navbar__mobile-menu ul li:last-child {
-  border-bottom: none;
-}
-
-.navbar__mobile-menu ul li button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  color: var(--text-secondary);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 14px 8px;
-  transition: var(--transition-fast);
-}
-
-.navbar__mobile-menu ul li button:hover,
-.navbar__mobile-menu ul li button.active {
-  color: var(--gold);
-  padding-left: 16px;
-}
-
-.navbar__mobile-menu .btn {
-  width: 100%;
-}
-
-/* =============================================
-   MOBILE APP DOCK NAVIGATION (ALL SECTIONS ACCESSIBLE)
-   ============================================= */
-.mobile-bottom-dock {
-  display: none;
-  position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 20px);
-  max-width: 480px;
-  z-index: 1000;
-  border-radius: 32px;
-  background: rgba(10, 18, 13, 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1.5px solid rgba(201, 168, 76, 0.25);
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 24px rgba(52, 168, 83, 0.18);
-  padding: 6px;
-  overflow: hidden;
-}
-
-.mobile-bottom-dock__container {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; /* Firefox */
-  padding: 2px 4px;
-}
-
-.mobile-bottom-dock__container::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
-}
-
-.mobile-bottom-dock__item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--font-body);
-  font-size: 0.64rem;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 8px 10px;
-  position: relative;
-  transition: color 0.2s ease;
-  flex: 0 0 auto;
-  min-width: 54px;
-  text-decoration: none;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.mobile-bottom-dock__active-bg {
-  position: absolute;
-  inset: 1px 2px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgba(201, 168, 76, 0.22) 0%, rgba(52, 168, 83, 0.18) 100%);
-  border: 1px solid rgba(201, 168, 76, 0.4);
-  box-shadow: 0 0 12px rgba(201, 168, 76, 0.25);
-  z-index: 0;
-}
-
-.mobile-bottom-dock__icon-wrap {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mobile-bottom-dock__icon {
-  font-size: 1.15rem;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s ease;
-}
-
-.mobile-bottom-dock__label {
-  position: relative;
-  z-index: 1;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.mobile-bottom-dock__item--active {
-  color: var(--gold) !important;
   font-weight: 700;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.3) 0%, rgba(201, 168, 76, 0.1) 100%) !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
 }
 
-.mobile-bottom-dock__item--active .mobile-bottom-dock__icon {
-  stroke: var(--gold);
-  transform: translateY(-1px) scale(1.12);
-  filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.6));
+/* Liquid Gold Glass CTA Button */
+.navbar__cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+  color: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 900px) {
-  .navbar__links { display: none; }
-  .navbar__cta { display: none; }
+.navbar__cta:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(212, 175, 55, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, #f0ca4d 0%, #c49318 100%);
 }
 
-@media (max-width: 768px) {
-  /* Full Width Top Header Navbar on Mobile */
-  .navbar {
-    top: 0;
-    left: 0;
-    transform: none;
-    width: 100%;
-    max-width: 100%;
-    border-radius: 0;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
-    background: rgba(8, 14, 10, 0.94);
+/* Responsive Layout */
+@media (max-width: 992px) {
+  .navbar__container {
+    padding: 10px 16px;
+    gap: 12px;
   }
 
+  .navbar__links {
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 0;
+  }
+
+  .navbar__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar__link {
+    font-size: 0.8rem;
+    padding: 7px 14px;
+  }
+}
+
+@media (max-width: 600px) {
   .navbar__container {
-    padding: 0 20px;
-    justify-content: center;
-    height: 56px;
+    padding: 8px 12px;
+  }
+
+  .navbar__logo {
+    padding: 6px 14px;
   }
 
   .navbar__logo-text {
-    font-size: 1.25rem;
-  }
-
-  .navbar__logo-icon {
-    font-size: 1.25rem;
-  }
-
-  /* Full Width Bottom Navigation Bar on Mobile */
-  .mobile-bottom-dock {
-    display: block;
-    top: auto;
-    bottom: 0;
-    left: 0;
-    transform: none;
-    width: 100%;
-    max-width: 100%;
-    border-radius: 20px 20px 0 0;
-    border-bottom: none;
-    border-left: none;
-    border-right: none;
-    border-top: 1.5px solid rgba(201, 168, 76, 0.25);
-    background: rgba(10, 18, 13, 0.96);
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(52, 168, 83, 0.15);
-    padding: 6px 4px;
-  }
-
-  body {
-    padding-bottom: 74px;
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar__container {
-    padding: 0 16px;
-    height: 50px;
-  }
-
-  .navbar__logo-text {
-    font-size: 1.15rem;
-  }
-
-  .mobile-bottom-dock {
-    padding: 4px 2px;
-    border-radius: 16px 16px 0 0;
-  }
-
-  .mobile-bottom-dock__container {
-    gap: 1px;
-    justify-content: space-between;
-    padding: 0 2px;
-  }
-
-  .mobile-bottom-dock__item {
-    flex: 1 1 0px;
-    min-width: 0;
-    padding: 6px 1px;
-    font-size: 0.58rem;
-  }
-
-  .mobile-bottom-dock__icon {
     font-size: 1.1rem;
   }
-}
 
+  .navbar__cta {
+    padding: 8px 18px;
+    font-size: 0.76rem;
+  }
+}

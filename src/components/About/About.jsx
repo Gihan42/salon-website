@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { FiFeather, FiAward, FiStar } from 'react-icons/fi';
 import aboutImg from '../../assets/images/about.png';
 import './About.css';
 
@@ -61,20 +62,22 @@ const About = () => {
 
             <motion.div className="about__features" variants={itemVariants}>
               {[
-                { icon: '🌿', title: 'Forest Sanctuary', desc: 'Lush indoor plant environment' },
-                { icon: '🏆', title: 'Award Winning', desc: '24 industry awards for excellence' },
-                { icon: '💎', title: 'Luxury & Nature', desc: 'Black, gold & organic botanical bliss' },
-              ].map((feat, i) => (
+                { Icon: FiFeather, title: 'Forest Sanctuary', desc: 'Lush indoor plant environment' },
+                { Icon: FiAward, title: 'Award Winning', desc: '24 industry awards for excellence' },
+                { Icon: FiStar, title: 'Luxury & Nature', desc: 'Black, gold & organic botanical bliss' },
+              ].map(({ Icon, title, desc }, i) => (
                 <motion.div
                   key={i}
                   className="about__feature glass-card"
                   variants={itemVariants}
                   whileHover={{ y: -4 }}
                 >
-                  <span className="about__feature-icon">{feat.icon}</span>
+                  <span className="about__feature-icon">
+                    <Icon className="feature-vector-icon" />
+                  </span>
                   <div>
-                    <h4>{feat.title}</h4>
-                    <p>{feat.desc}</p>
+                    <h4>{title}</h4>
+                    <p>{desc}</p>
                   </div>
                 </motion.div>
               ))}

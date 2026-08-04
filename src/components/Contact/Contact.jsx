@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiCrosshair, FiCompass, FiLoader, FiNavigation, FiRadio, FiSearch, FiX } from 'react-icons/fi';
+import { FiCrosshair, FiCompass, FiLoader, FiNavigation, FiRadio, FiSearch, FiX, FiMapPin, FiPhoneCall, FiMail, FiClock } from 'react-icons/fi';
 import * as maptilerapi from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import {
@@ -367,17 +367,15 @@ const Contact = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             {[
-              { icon: '📍', title: 'Address', content: SALON_ADDRESS },
-              { icon: '📞', title: 'Phone', content: SALON_PHONE },
-              { icon: '✉️', title: 'Email', content: SALON_EMAIL },
-              { icon: '🕐', title: 'Opening Hours', content: (
+              { Icon: FiMapPin, title: 'Address', content: SALON_ADDRESS },
+              { Icon: FiPhoneCall, title: 'Phone', content: SALON_PHONE },
+              { Icon: FiMail, title: 'Email', content: SALON_EMAIL },
+              { Icon: FiClock, title: 'Opening Hours', content: (
                 <div>
                   <p>{SALON_HOURS.weekdays}</p>
-                  <p>{SALON_HOURS.saturday}</p>
-                  <p>{SALON_HOURS.sunday}</p>
                 </div>
               )},
-            ].map((item, i) => (
+            ].map(({ Icon, title, content }, i) => (
               <motion.div
                 key={i}
                 className="contact__info-card glass-card"
@@ -386,10 +384,12 @@ const Contact = () => {
                 transition={{ delay: 0.3 + i * 0.1 }}
                 whileHover={{ y: -4 }}
               >
-                <span className="contact__info-icon">{item.icon}</span>
+                <span className="contact__info-icon">
+                  <Icon style={{ fontSize: '1.2rem', color: 'var(--gold)' }} />
+                </span>
                 <div>
-                  <h4>{item.title}</h4>
-                  <div className="contact__info-content">{item.content}</div>
+                  <h4>{title}</h4>
+                  <div className="contact__info-content">{content}</div>
                 </div>
               </motion.div>
             ))}

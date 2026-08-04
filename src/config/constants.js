@@ -13,13 +13,13 @@ import team4 from '../assets/images/team4.png';
 
 export const SALON_NAME = 'Salon Trim';
 export const SALON_TAGLINE = 'Where Luxury Meets Precision';
-export const SALON_PHONE = '+94 77 123 4567';
-export const SALON_EMAIL = 'hello@salontrim.lk';
-export const SALON_ADDRESS = '1D,Samaraweera place,Weligama.(In front of bus stand), Weligama,Sri Lanka,81700';
+export const SALON_PHONE = '0772110102';
+export const SALON_EMAIL = 'salontrim@gmail.com';
+export const SALON_ADDRESS = '1D Samaraweera Pl, Weligama 81700';
 export const SALON_HOURS = {
-  weekdays: 'Mon – Fri: 9:00 AM – 8:00 PM',
-  saturday: 'Saturday: 8:00 AM – 9:00 PM',
-  sunday: 'Sunday: 10:00 AM – 6:00 PM',
+  weekdays: 'Mon – Sun: 10:00 AM – 10:00 PM',
+  saturday: 'Mon – Sun: 10:00 AM – 10:00 PM',
+  sunday: 'Mon – Sun: 10:00 AM – 10:00 PM',
 };
 
 export const SALON_COORDINATES = { lat: 5.9735278, lng: 80.4292273 };
@@ -28,7 +28,7 @@ export const SOCIAL_LINKS = {
   instagram: 'https://instagram.com/salontrim',
   facebook: 'https://facebook.com/salontrim',
   tiktok: 'https://tiktok.com/@salontrim',
-  whatsapp: `https://wa.me/94771234567`,
+  whatsapp: `https://wa.me/94772110102`,
 };
 
 export const SERVICES = [
@@ -67,35 +67,19 @@ export const SERVICES = [
 export const TEAM = [
   {
     id: 1,
-    name: 'Arjun Fernando',
+    name: 'Sumith Dilod',
     role: 'Master Barber & Founder',
     experience: '15 Years',
-    speciality: 'Classic Cuts & Fades',
+    speciality: 'Classic Cuts & Precision Fades',
     image: team1,
   },
   {
     id: 2,
-    name: 'Kasun Perera',
+    name: 'Lahiru',
     role: 'Senior Barber',
     experience: '10 Years',
-    speciality: 'Beard Sculpting & Design',
+    speciality: 'Beard Sculpting & Styling',
     image: team2,
-  },
-  {
-    id: 3,
-    name: 'Nimasha Silva',
-    role: 'Hair Stylist',
-    experience: '8 Years',
-    speciality: 'Color & Treatments',
-    image: team3,
-  },
-  {
-    id: 4,
-    name: 'Roshan Jayaweera',
-    role: 'Senior Barber',
-    experience: '12 Years',
-    speciality: 'Premium Shaves & Fades',
-    image: team4,
   },
 ];
 
